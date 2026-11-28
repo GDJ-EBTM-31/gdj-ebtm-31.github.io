@@ -1521,14 +1521,16 @@
     // changement de taille : la toile gardait sa première mesure, et les tas de neige se
     // dessinaient une cinquantaine de points trop haut jusqu'au premier toucher (vu par
     // Sébastien sur son iPhone, 27 novembre 2026, version 2.1.1).
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(() => {
-        if (neige.voulue && !toile.hidden) dimensionnerNeige();
-      }).observe(toile);
-    }
-    window.addEventListener("resize", () => {
-      if (neige.voulue) dimensionnerNeige();
-    });
+    //
+    // Quand la taille change vraiment, la toile est redessinée sur-le-champ : changer sa taille
+    // l'efface, et la surveillance de taille comme l'événement « resize » passent avant que
+    // l'écran soit peint, jamais entre les deux. Sans cela, la toile restait vide jusqu'à
+    // l'image suivante.
+    const suivre = () => {
+      if (neige.voulue && !toile.hidden && dimensionnerNeige()) redessinerNeige();
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(suivre).observe(toile);
+    window.addEventListener("resize", suivre);
     return true;
   }
 
@@ -1545,16 +1547,34 @@
     };
   }
 
+  // Redonne à la toile la taille de sa place à l'écran, et seulement si elle a changé : la
+  // norme HTML efface une toile chaque fois qu'on lui donne une largeur ou une hauteur, même
+  // identique. Sur iPhone, l'application installée reçoit des « resize » pendant le
+  // défilement ; chacun effaçait la neige, qui clignotait puis disparaissait le temps du
+  // geste (vu par Sébastien sur son iPhone, 28 novembre 2026, version 2.1.2). Rend vrai si la
+  // toile a été effacée.
   function dimensionnerNeige() {
     const toile = neige.toile;
     const echelle = Math.min(window.devicePixelRatio || 1, 2);
-    toile.width = Math.round(toile.clientWidth * echelle);
-    toile.height = Math.round(toile.clientHeight * echelle);
+    const largeur = Math.round(toile.clientWidth * echelle);
+    const hauteur = Math.round(toile.clientHeight * echelle);
+    neige.mesure = 0; // la barre et le bouton ont pu bouger : on les remesure
+    if (toile.width === largeur && toile.height === hauteur) return false;
+    toile.width = largeur;
+    toile.height = hauteur;
     neige.dessin.setTransform(echelle, 0, 0, echelle, 0, 0);
     const voulu = Math.round(NEIGE.nombre * (toile.clientWidth / 390));
     while (neige.flocons.length < voulu) neige.flocons.push(nouveauFlocon(toile.clientWidth, toile.clientHeight, true));
     neige.flocons.length = voulu;
-    neige.mesure = 0;
+    return true;
+  }
+
+  // Après un changement de taille, hors de la boucle : on remesure et on redessine la neige
+  // telle qu'elle était, sans la faire avancer.
+  function redessinerNeige() {
+    mesurerSurfaces();
+    neige.mesure = performance.now();
+    dessinerNeige(0);
   }
 
   // Les surfaces où la neige se pose, dans le repère de la toile. « base[i] » est le haut de
@@ -1740,14 +1760,17 @@
     neige.image = instant;
     if (instant - neige.mesure > 1000) {
       // Filet de sécurité, là où la surveillance de taille n'existe pas : une toile dont la
-      // taille a changé est redimensionnée avant d'être mesurée.
-      const echelle = Math.min(window.devicePixelRatio || 1, 2);
-      if (Math.round(neige.toile.clientHeight * echelle) !== neige.toile.height || Math.round(neige.toile.clientWidth * echelle) !== neige.toile.width) {
-        dimensionnerNeige();
-      }
+      // taille a changé est redimensionnée avant d'être mesurée (rien n'est touché sinon).
+      dimensionnerNeige();
       mesurerSurfaces();
       neige.mesure = instant;
     }
+    dessinerNeige(duree);
+  }
+
+  // Une image : les flocons avancent de « duree » secondes (zéro pour redessiner sur place),
+  // se posent, les tas se tassent, les mottes tombent.
+  function dessinerNeige(duree) {
     const { dessin, toile, flocons, mottes } = neige;
     const largeur = toile.clientWidth;
     const hauteur = toile.clientHeight;
