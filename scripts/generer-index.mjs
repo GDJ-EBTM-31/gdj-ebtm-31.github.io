@@ -52,6 +52,8 @@ export function construireIndex() {
       ...(donnees.onglet ? { onglet: donnees.onglet, ordre: donnees.ordre ?? 999 } : {}),
       // La carte de l'accueil reste jusqu'à ce jour inclus, même une fois le sujet ouvert.
       ...(donnees.jusquAu ? { jusquAu: donnees.jusquAu } : {}),
+      // Une étude que les jeunes découvrent à la rencontre, sans rien préparer avant.
+      ...(donnees.aPreparer === false ? { aPreparer: false } : {}),
       fichier,
     }))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));

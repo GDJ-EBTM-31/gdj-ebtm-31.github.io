@@ -868,9 +868,12 @@
   // l'affiche, en bouton blanc sous le titre, ce qui y mettait deux flèches l'une sous
   // l'autre (une vers l'agenda, une vers l'étude). Sébastien a préféré : l'affiche dit quand
   // on se retrouve, « À la une » dit ce qu'il y a à ouvrir. Ne pas la remettre dans l'affiche.
+  // Une étude marquée « aPreparer »: false n'est pas à préparer : les questions suivent le
+  // partage biblique de la rencontre (le responsable, 4 décembre 2026, pour l'étude sur la
+  // prière). Elle se présente alors comme une nouveauté, « Nouvelle étude » puis « Étude ».
   function etudeDeLaRencontre(rencontre) {
     if (!rencontre) return null;
-    return index.sujets.find((s) => !estProjet(s) && !sujetArchive(s.id) && s.date === rencontre.date) || null;
+    return index.sujets.find((s) => !estProjet(s) && !sujetArchive(s.id) && s.aPreparer !== false && s.date === rencontre.date) || null;
   }
 
   // Les raccourcis : ce qu'on vient chercher vite, écrit par les responsables dans
@@ -1335,7 +1338,7 @@
     const precedentes = actifs.filter((s) => !(s.date >= aujourdhui));
     const separees = aFaire.length && precedentes.length;
     const sujets = actifs.length
-      ? aFaire.map((s) => carteSujet(s, false, true)).join("") + (separees ? "" : precedentes.map((s) => carteSujet(s, false)).join(""))
+      ? aFaire.map((s) => carteSujet(s, false, s.aPreparer !== false)).join("") + (separees ? "" : precedentes.map((s) => carteSujet(s, false)).join(""))
       : html`<li><p class="vide">${echapper(a.aucunSujet)}</p></li>`;
     const blocPrecedentes = separees
       ? blocRepliable("sujets", ui.sujets.precedentes, precedentes.map((s) => carteSujet(s, false)).join(""))
