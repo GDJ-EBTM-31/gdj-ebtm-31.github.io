@@ -7,6 +7,6 @@ BEGIN:VEVENT
 UID:2026-12-13-rencontre@gdj-ebtm
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261213
-SUMMARY:Rencontre du groupe de jeunes
+SUMMARY:Apéro de Noël au lac de Sesquières
 END:VEVENT
 END:VCALENDAR

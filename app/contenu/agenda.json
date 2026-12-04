@@ -41,8 +41,13 @@
       "detail": "Pas de groupe de jeunes ce dimanche : les responsables ne pourront pas être là. Organise-toi avec les autres pour vous voir et partager un repas ensemble !"
     },
     {
-      "id": "2026-12-13-rencontre",
+      "id": "2026-12-06-rencontre",
       "titre": "Rencontre du groupe de jeunes",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "2026-12-13-rencontre",
+      "titre": "Apéro de Noël au lac de Sesquières",
       "date": "2026-12-13"
     },
     {

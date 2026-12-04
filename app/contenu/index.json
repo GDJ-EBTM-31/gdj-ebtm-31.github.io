@@ -1,13 +1,33 @@
 {
   "sujets": [
     {
+      "id": "2026-12-routine-de-priere",
+      "date": "2026-12-06",
+      "titre": "Comment savoir si ma routine de prière va dans le bon sens ?",
+      "sousTitre": "",
+      "resume": "",
+      "questions": 4,
+      "fichier": "sujets/2026-12-routine-de-priere.json"
+    },
+    {
+      "id": "2026-12-ateliers-gsm",
+      "date": "2026-12-04",
+      "titre": "Ateliers de réflexion - GSM",
+      "sousTitre": "",
+      "resume": "",
+      "questions": 4,
+      "onglet": "defis",
+      "ordre": 0,
+      "jusquAu": "2026-12-13",
+      "fichier": "sujets/2026-12-ateliers-gsm.json"
+    },
+    {
       "id": "2026-11-mariage",
       "date": "2026-11-15",
       "titre": "Le mariage ?",
       "sousTitre": "",
       "resume": "",
       "questions": 3,
-      "jusquAu": "2026-11-15",
       "fichier": "sujets/2026-11-mariage.json"
     },
     {

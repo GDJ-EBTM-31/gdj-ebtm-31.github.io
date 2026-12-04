@@ -15,7 +15,7 @@
  * l'avance, jamais la main.
  */
 
-const VERSION = "2.1.3";
+const VERSION = "2.1.4";
 const CACHE = `gdj-${VERSION}`;
 
 const FICHIERS = [
