@@ -131,6 +131,14 @@ for (const fichier of readdirSync(join(contenu, "sujets")).filter((f) => f.endsW
   if (sujet.ordre !== undefined && !Number.isInteger(sujet.ordre)) signaler(`sujets/${fichier} : « ordre » doit être un nombre entier.`);
   if (sujet.jusquAu !== undefined && !DATE.test(sujet.jusquAu)) signaler(`sujets/${fichier} : « jusquAu » mal écrit (attendu AAAA-MM-JJ).`);
   if (sujet.reflexions !== undefined && typeof sujet.reflexions !== "boolean") signaler(`sujets/${fichier} : « reflexions » vaut true ou false.`);
+  if (sujet.titreQuestions !== undefined && (typeof sujet.titreQuestions !== "string" || !sujet.titreQuestions.trim())) signaler(`sujets/${fichier} : « titreQuestions » doit être un texte.`);
+  // Le « nom » d'une question ressort en couleur ; le texte doit commencer par lui, pour que
+  // l'ancien code et le partage, qui ne lisent que le texte, gardent le nom.
+  for (const question of Array.isArray(sujet.questions) ? sujet.questions : []) {
+    if (question.nom !== undefined && (typeof question.nom !== "string" || !String(question.texte || "").startsWith(question.nom))) {
+      signaler(`sujets/${fichier} : le texte de ${question.id} doit commencer par son « nom ».`);
+    }
+  }
   if (sujet.aPreparer !== undefined && sujet.aPreparer !== false) signaler(`sujets/${fichier} : « aPreparer » ne s'écrit que pour valoir false.`);
 }
 

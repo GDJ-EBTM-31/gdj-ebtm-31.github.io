@@ -1556,6 +1556,13 @@ a.a-venir__ligne:active {
   line-height: 1.38;
 }
 
+/* Le nom d'une question qui en porte un (les groupes des ateliers GSM), en gras et en
+   magenta, dans la liste comme sur l'écran de la question. */
+.question__nom {
+  font-weight: 700;
+  color: var(--magenta);
+}
+
 .fiche--question > svg {
   margin-top: 0.25rem;
 }

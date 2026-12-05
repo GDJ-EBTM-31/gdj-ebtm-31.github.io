@@ -6,21 +6,26 @@
   "ordre": 0,
   "titre": "Ateliers de réflexion - GSM",
   "reflexions": false,
+  "titreQuestions": "Les différents groupes",
   "questions": [
     {
       "id": "q1",
+      "nom": "Groupe Accueil",
       "texte": "Groupe Accueil (Comment se présenter ?) — Préparer un pitch principal en se posant les questions : Quels seraient les éléments essentiels à dire dès le début pour ne pas qu’ils aient la sensation d’être manipulés ou trahis… et qu’ils se sentent accueillis ? (se présenter en tant que chrétien assez rapidement, mais de quelle manière ?)"
     },
     {
       "id": "q2",
+      "nom": "Groupe Apologétique",
       "texte": "Groupe Apologétique (Questions brûlantes) — Référencer les questions qui pourraient être posées et qui seraient compliquées, comment pourriez-vous y répondre ? Ouvrages utiles : La raison est pour Dieu, Keller ; 10 questions que tu devrais te poser sur le christianisme, Rebecca McLaughlin."
     },
     {
       "id": "q3",
+      "nom": "Groupe Juridique",
       "texte": "Groupe Juridique (Ce que le droit nous permet) — Ce que la loi française nous apprend sur la question des rassemblements de ce type. Comment faut-il se comporter ? Doit-on prévenir la municipalité ? Question du droit à l’image si vidéo ? Nécessité d’une décharge (papier à signer qui prouve le consentement de la personne filmée) ?"
     },
     {
       "id": "q4",
+      "nom": "Groupe Logistique et Service",
       "texte": "Groupe Logistique et Service — Réfléchir à ce qu’on va pouvoir proposer (café/eau, jus de fruit ?) Et comment le proposer (phrase sympa qui fait qu’on se sent considéré) Et comment préparer ce qui sera servi et transporter tout ça le jour J."
     }
   ]

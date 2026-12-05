@@ -1911,6 +1911,16 @@
   // l'on doit pouvoir reprendre n'importe quelle question à n'importe quel moment. Sur
   // cette liste, chaque question ne porte que son texte : ni coche, ni « validé ».
 
+  // L'intitulé d'une question, prêt à poser dans la page. Une question qui porte un « nom »
+  // (un groupe des ateliers GSM, demandé par le responsable le 5 décembre 2026 : « faire
+  // ressortir le nom de chaque groupe ») le montre en gras et en couleur. Le « texte »
+  // commence toujours par ce nom : l'ancien code et le partage le lisent tel quel.
+  function intituleQuestion(question) {
+    const texte = question.texte;
+    if (!question.nom || !texte.startsWith(question.nom)) return echapper(texte);
+    return `<strong class="question__nom">${echapper(question.nom)}</strong>${echapper(texte.slice(question.nom.length))}`;
+  }
+
   function ecranSujet(sujet) {
     const s = ui.sujet;
     const base = "sujet/" + sujet.id + "/";
@@ -1922,7 +1932,7 @@
             <button type="button" class="fiche fiche--question" data-aller="${base}q${i + 1}">
               <span class="fiche__numero">${i + 1}</span>
               <span class="fiche__texte">
-                <span class="fiche__titre">${echapper(question.texte)}</span>
+                <span class="fiche__titre">${intituleQuestion(question)}</span>
               </span>
               ${CHEVRON_DROIT}
             </button>
@@ -1968,7 +1978,7 @@
         ${liens.length ? html`<ul class="fiches">${liens.map((l) => lienExterne(l)).join("")}</ul>` : ""}
 
         ${aDesQuestions
-          ? html`<h2 class="section-titre">${echapper(s.questions)}</h2>
+          ? html`<h2 class="section-titre">${echapper(sujet.titreQuestions || s.questions)}</h2>
             <ul class="fiches">${questions}</ul>`
           : ""}
         <ul class="fiches fiches--suite">
@@ -2048,11 +2058,12 @@
   // « intituleCache » : quand l'intitulé ne fait que redire le nom de l'écran, déjà écrit
   // dans la barre du haut (« Mes réflexions »), il n'est plus affiché ; il reste dans la
   // page pour nommer la zone d'écriture aux lecteurs d'écran.
-  function ecranEcriture(cle, intitule, placeholder, pied = "", intituleCache = false) {
+  // « intituleHtml » : l'intitulé déjà mis en forme (voir « intituleQuestion »).
+  function ecranEcriture(cle, intitule, placeholder, pied = "", intituleCache = false, intituleHtml = echapper(intitule)) {
     const texte = lire(cle) || "";
     return html`
       <section class="question" aria-labelledby="intitule">
-        <h1 class="${intituleCache ? "lu" : "question__intitule"}" id="intitule">${echapper(intitule)}</h1>
+        <h1 class="${intituleCache ? "lu" : "question__intitule"}" id="intitule">${intituleHtml}</h1>
         <textarea
           class="question__reponse"
           id="zone-${echapper(cle).replace(/[^a-zA-Z0-9-]/g, "-")}"
@@ -2074,7 +2085,7 @@
 
   function ecranQuestion(sujet, indexQuestion) {
     const question = sujet.questions[indexQuestion];
-    return ecranEcriture(cleQuestion(sujet, question), question.texte, ui.sujet.placeholder);
+    return ecranEcriture(cleQuestion(sujet, question), question.texte, ui.sujet.placeholder, "", false, intituleQuestion(question));
   }
 
   function ecranNotes(sujet) {
